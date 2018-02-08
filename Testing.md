@@ -1,0 +1,28 @@
+The `utils` module provides utilities to make testing of custom resources easier.
+
+# Requests
+
+The variable `EXAMPLE_REQUEST` provides a simple request for reference. To create your own request, use the `generate_request` function. You must provide:
+* `request_type`
+* `resource_type`
+* `properties` (and `old_properties` if `request_type` is `Update`)
+* `response_url`, which can be set to `CloudFormationCustomResource.DUMMY_RESPONSE_URL_PRINT` to prettyprint the response to stdout, or `CloudFormationCustomResource.DUMMY_RESPONSE_URL_SILENT` to silent swallow the response, or your own actual URL if so desired.
+
+Other inputs are optional, and self-explanatory: `stack_id`, `request_id`, `logical_resource_id`, and `physical_resource_id` will get generated if not provided.
+
+# Responses
+To check that your custom resource responses are correct, use the `ResponseCapturer` class. It gets used like so:
+```python
+properties = {'Foo': 'bar'}
+event = ccr_utils.generate_request('create', 'Custom::MyCustomResource', properties, CloudFormationCustomResource.DUMMY_RESPONSE_URL_SILENT)
+
+obj = MyCustomResource()       
+capturer = cfn_custom_resource.utils.ResponseCapturer()
+capturer.set(obj)
+obj.handle(event, ccr_utils.MockLambdaContext())
+
+# validate capturer.response_content
+```
+
+# Lambda context
+A `MockLambdaContext` class is provided that mimics the context object provided to Lambda, in case this is needed during testing.
