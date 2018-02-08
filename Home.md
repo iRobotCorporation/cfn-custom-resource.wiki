@@ -41,3 +41,8 @@ class MyCustomResource(CloudFormationCustomResource):
 
 handler = MyCustomResource.get_handler()
 ```
+
+# Further reading
+* [[Basic usage]]
+* [[Testing]]
+* [[Advanced usage]]
