@@ -38,4 +38,6 @@ class MyCustomResource(CloudFormationCustomResource):
 
     def delete(self):
         # implement
+
+handler = MyCustomResource.get_handler()
 ```
