@@ -1,5 +1,3 @@
-The `CloudFormationCustomResource` class exposes customization for almost everything it does.
-
 # Resource types
 By default, the class name is assumed to be the expected resource type name (i.e., `Custom::` + the class name), and incoming requests are validated against this. To disable this, set a class field `RESOURCE_TYPE_SPEC=None`. To validate incoming requests against types *other* than the class name, set `RESOURCE_TYPE_SPEC` to be a string or a list of strings.
 
