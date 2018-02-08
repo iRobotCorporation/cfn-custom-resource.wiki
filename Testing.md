@@ -1,5 +1,9 @@
 The `utils` module provides utilities to make testing of custom resources easier.
 
+# Failure
+
+It's a good idea to set `CloudFormationCustomResource.RAISE_ON_FAILURE=True` for testing. Normally, if anything goes wrong anywhere, the failure is caught and passed back to *CloudFormation*, and the Lambda itself does not record an error. For testing, this makes it harder to ensure that a test will fail if something is wrong. Setting the given field means that if the response to CloudFormation would be failure, an exception is raised instead.
+
 # Requests
 
 The variable `EXAMPLE_REQUEST` provides a simple request for reference. To create your own request, use the `generate_request` function. You must provide:
