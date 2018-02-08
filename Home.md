@@ -1,5 +1,3 @@
-# cfn-custom-resource
-
 `cfn_custom_resource` provides an abstract base class to make it easier to implement
 [`AWS CloudFormation custom resources`](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources.html).
 It was developed from Gene Wood's [`cfnlambda`](https://github.com/gene1wood/cfnlambda), which provides lower-level functions and decorators for the same purpose.
