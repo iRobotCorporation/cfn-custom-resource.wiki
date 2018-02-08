@@ -14,12 +14,13 @@ Other inputs are optional, and self-explanatory: `stack_id`, `request_id`, `logi
 To check that your custom resource responses are correct, use the `ResponseCapturer` class. It gets used like so:
 ```python
 properties = {'Foo': 'bar'}
-event = ccr_utils.generate_request('create', 'Custom::MyCustomResource', properties, CloudFormationCustomResource.DUMMY_RESPONSE_URL_SILENT)
+event = cfn_custom_resource.utils.generate_request(
+    'create', 'Custom::MyCustomResource', properties, CloudFormationCustomResource.DUMMY_RESPONSE_URL_SILENT)
 
 obj = MyCustomResource()       
 capturer = cfn_custom_resource.utils.ResponseCapturer()
 capturer.set(obj)
-obj.handle(event, ccr_utils.MockLambdaContext())
+obj.handle(event, cfn_custom_resource.utils.MockLambdaContext())
 
 # validate capturer.response_content
 ```
